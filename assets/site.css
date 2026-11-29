@@ -7,3 +7,24 @@
 .site-move{margin:0;padding:12px 24px;background:#20251a;border-bottom:1px solid var(--line);text-align:center;font-size:16px;line-height:1.5}.site-move a{color:var(--acid)}
 
 .demo{padding-bottom:90px}.demo video{display:block;width:100%;max-width:1086px;height:auto;margin:auto;background:#080907;border-radius:3px}@media(max-width:760px){.demo{padding-bottom:45px}}
+
+/* Short guide: the same controls and symbols as the apps. */
+nav{flex-wrap:wrap;gap:8px 24px}
+.help-symbols{position:absolute;width:0;height:0;overflow:hidden}
+.help-document{max-width:900px}
+.help-document .intro{max-width:620px}
+.help-start{margin-top:48px}
+.help-steps{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}
+.help-steps li{margin:0}
+.help-steps h3{margin:10px 0}
+.help-steps p{margin:8px 0}
+.help-steps strong,.help-control strong{color:var(--paper);font-weight:500}
+.help-caption{font-size:13px;color:var(--muted)}
+.help-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:26px}
+.help-control{padding:24px 0;border-top:1px solid var(--line)}
+.help-control dt{display:flex;align-items:center;gap:14px;margin:0;font-size:18px;color:var(--paper)}
+.help-icon{flex:none;color:var(--acid)}
+.help-control dt small{display:block;margin-top:4px;font-family:monospace;font-size:10px;font-weight:400;letter-spacing:.04em;color:var(--muted)}
+.help-control dd{margin:12px 0 0;font-size:15px;line-height:1.65}
+.help-document .help-local{margin-top:20px}
+@media(max-width:760px){nav{gap:4px 18px}.help-steps,.help-controls{grid-template-columns:1fr;gap:0}.help-steps li+li{margin-top:28px}.help-control{padding:22px 0}.help-document .actions{gap:8px 22px}}

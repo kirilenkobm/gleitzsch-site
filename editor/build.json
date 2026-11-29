@@ -1,19 +1,19 @@
 {
-  "version": "4.10.18",
+  "version": "4.10.19",
   "website": "https://gleitzsch.com/",
   "platform": "web",
-  "revision": "455592df0c3feb3ef115c767106dca65a8ed2734",
+  "revision": "b5c846625b1878755144275523afe675bf639b3a",
   "dirty": true,
-  "buildId": "bedb9f9bf0b7",
-  "builtAt": "2026-11-29T23:25:29.337001+00:00",
-  "parentBuildId": "e5568f3ad821",
-  "parentRevision": "a13b843a9f4fe77f5dfeefd8bb69122857f7072b",
+  "buildId": "ea6bceec43c2",
+  "builtAt": "2026-11-29T23:47:29.522153+00:00",
+  "parentBuildId": "2bff1d3d6bee",
+  "parentRevision": "b5c846625b1878755144275523afe675bf639b3a",
   "scope": "Unified photo/video editor; original photo pipeline, video import up to 600 seconds, deterministic loop/cube and local H.264 MP4 with optional sound",
   "photoAdapter": {
-    "parentBuildId": "e5568f3ad821",
+    "parentBuildId": "2bff1d3d6bee",
     "scope": "Qualified photo pipeline; same-origin file routing and explicit teardown only",
     "qualifiedSources": {
-      "index.html": "385ed05f059ea56e47b7de9a3f5ee3cf4162d21906a65f187b2ef0f42758e13a",
+      "index.html": "254ca694977d435fe36f77ceeb292dcd1fe04aca3f0cf9929cbbd8e9009f2693",
       "styles.css": "4d3b502e93de732c47a3c1a7922a90ba63a81cb273a4ef61d0eea4a29dfe10fa",
       "src/app.js": "49f9bf1f3f85d931ffdb1c61b5f81803d61a8a5678e2d574e092a017c429dd7b",
       "src/bootstrap.js": "46ff20200e641326bd33b3280580c06bae84cb501ad5058891d9bee041062a17",
@@ -21,12 +21,12 @@
     },
     "photoWorkerUnchanged": true,
     "artifacts": {
-      "photo.html": "4eff37f71b3ac0bbdc7355e80a2eb51b32b626176dae36f14cb72e78e323714a",
+      "photo.html": "6d0ade114840456fc98c2abf1840d4e5622dddf209ab0e153d02c643379b09ed",
       "photo-style.css": "4d3b502e93de732c47a3c1a7922a90ba63a81cb273a4ef61d0eea4a29dfe10fa",
       "runtime/src/photo-app.js": "abbd701781f2fc00f95ce8491b68a4d2881b8bc70cdb73923df689573d7b5c13",
       "runtime/src/photo-bootstrap.js": "2552ebbcfabf958913bcfece4b0fd05f35367f01f43efbf80f8637ecc1629150",
       "runtime/src/photo-worker.js": "837b87d8f608b836d94797a90452deb951a6bab72901b84bb65e99862ba9dbe7",
-      "runtime/build.json": "55fdb666d2cd3549bc8316827ea119258beddc269162ec31aab5598993155047"
+      "runtime/build.json": "19c724aef8db955b5b2e5f3659b248c5bdc69eb149127f8b8b781a0660d9424b"
     }
   },
   "baseArtifacts": {
@@ -85,12 +85,12 @@
     "web/media/style.css": "3c2e4554092e6e78f9521b8558cf249adec39ff8d7aa662462f46bd41ef09f93",
     "web/media/ui.js": "f6438ead4a794baa8e19e86f830f9d267b6c1829ac321e4195af3248304b4a35",
     "web/media/vendor.py": "954f352d9e8cb84cd841346732d45269c4abc5fc541e140b6a6e4ff4101a9111",
-    "web/media/video.html": "90d5faeb947bb3b9d83dc450c1f8c370164d28b552589c07de5a868f69adf269",
+    "web/media/video.html": "b3204961854ad56359354fd8f49d73be50a7c99cbca99477fab92920e5ea2e40",
     "web/media/worker-movie-adapter.js": "84ede6ed4066be41cc5cedbb95dbe9a5b440a5597e8dde57f672033713a38592",
     "web/scripts/build_media.py": "cf78dba7541adaf073da9b3ce56f98063ece273a36b9fb7676bd7f3e157e7bad",
     "web/scripts/release_media.py": "aa61c7e25c8199778aa7a7547e090b38aa33001b7c03af7d14e00f219bc943e5",
     "web/scripts/publication.py": "a159deeb25ae6bd008a91d4acfb7f98a9a8e3491e1fb57c6b19a07b80220a6d5",
-    "shared/Version.xcconfig": "20cef41fa6ba07d3ae14a67c7a8a2b0c291530e28bf93909fb69a81e89281520"
+    "shared/Version.xcconfig": "5a4a6c656b75b763280f18d5b0edcc79e38c539514ebe3c2d7f3110c37ef00d6"
   },
   "artifacts": {
     "404.html": "001d527e272aa1875a8905d78403cb1d59b7a665ba436483a6cfc3771293fc99",
@@ -101,13 +101,13 @@
     "media-header.css": "3ce8dd12a55d1874f4db0b95ae7d0011c828845ff84e638c5cd81cf95fefd2f3",
     "media-policy.js": "d93f34fe677ef4e0876ce88af11c5bd706be59ecf6e77945600c9483fca9fdfd",
     "photo-style.css": "4d3b502e93de732c47a3c1a7922a90ba63a81cb273a4ef61d0eea4a29dfe10fa",
-    "photo.html": "4eff37f71b3ac0bbdc7355e80a2eb51b32b626176dae36f14cb72e78e323714a",
+    "photo.html": "6d0ade114840456fc98c2abf1840d4e5622dddf209ab0e153d02c643379b09ed",
     "plan.js": "f94ebd13d10fb9b7111e3c1dbad6e6b289b9117c39616845a274af11955a1c5b",
     "policy.js": "aa0dd48a9cf075c4c1cf877c85b7bb959b9dbd5f511831f776e1905d53e45575",
     "privacy.html": "0c5b10b57f8c8ec3689cd0110f7ef3692d7fb907381d025b296a35bf8f5b333a",
     "router.css": "9041fde2fe20e17be365790eae7235f8b709949d82da3727272f6722023d28b2",
     "router.js": "d63168037c6b0910a30a6365b1a50ea1f4d177e92f1011d0342ef1e51871b299",
-    "runtime/adapter-manifest.json": "f5e72d82a07bccf867a49d6ffa049db36336c7971defedf9d441f68a20fea384",
+    "runtime/adapter-manifest.json": "b011b9706b4b678f5b1f6116d293a46919a8535594dce438d96e5057f85a36c8",
     "runtime/assets/IBMPlexMono-Medium.ttf": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
     "runtime/assets/IBMPlexMono-OFL.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
     "runtime/assets/PFFFT-LICENSE.txt": "6c99fce38c991ff104307ecebe20ff014b5e1f5d9e3426da292da8417c7a78cd",
@@ -116,9 +116,9 @@
     "runtime/assets/crt-encoded.u8": "02387f3d0fb18f89bd923d54abccebc15685f8587ac91b4f4e2ddd8b3e953b83",
     "runtime/assets/crt-linear.f32": "2fbf34ca57414934e9974b60551441daed354d69330dfe655800b360db38ef23",
     "runtime/assets/presets.json": "0f78f4e147f814e30c891306f35400e09da566c4f08e48935aabe39908e1d6d0",
-    "runtime/build.json": "55fdb666d2cd3549bc8316827ea119258beddc269162ec31aab5598993155047",
-    "runtime/parent-build.json": "55fdb666d2cd3549bc8316827ea119258beddc269162ec31aab5598993155047",
-    "runtime/photo-adapter-manifest.json": "d71e3f810888638d2d0937685b0de34210ebed69afdb5d367c95c972577094ff",
+    "runtime/build.json": "19c724aef8db955b5b2e5f3659b248c5bdc69eb149127f8b8b781a0660d9424b",
+    "runtime/parent-build.json": "19c724aef8db955b5b2e5f3659b248c5bdc69eb149127f8b8b781a0660d9424b",
+    "runtime/photo-adapter-manifest.json": "d7187bc5114cda8e51d243939b7e7e34bc018c8bef1872e3d9705e02dd036991",
     "runtime/shaders/effects.wgsl": "ae5665c730eaf59be79727fa9769069332035c67a585e231c0378dfb23b8ba32",
     "runtime/shaders/fractals.wgsl": "6d5fd292f45511ee3e244c1dc445710f01a1512beee7f6809f7491260360ab3b",
     "runtime/shaders/phosphor.wgsl": "94cd5e312c4f6ddcc8acb1e474f8fffb1339f3a6bf68714ad12c6f976e8b9993",
@@ -160,6 +160,6 @@
     "vendor/mediabunny-1.66.5-source.tgz": "5ff58a9c422550422e75def409bf69e6f722eb49b4135b3d8a352d073547c198",
     "vendor/mediabunny.mjs": "42d6f069c9a96836f97be3a93a5c4fdceb3695217e04a07bf345ae597c0dc9c4",
     "vendor/metadata.json": "577a3c1e9cdc88d28405226fca768da63d0784238a6ba0578fbc5d6da154da25",
-    "video.html": "5f7da37d71746076b9432fb16542072ce14717a35f5afc0aaa4fca67ea9d01c4"
+    "video.html": "cbff50dc5344c6b3003133d6e285336ceca76fa0fad99bc8059486aae6537dae"
   }
 }

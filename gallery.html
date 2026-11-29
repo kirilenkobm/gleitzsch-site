@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Gleitzsch — a silhouette in a doorway with violet and yellow signal interference; gleitzsch.com">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.3c745bf9d8d4.css">
+  <link rel="stylesheet" href="assets/site.0bfa06426d50.css">
   <style>
     .gallery-heading {
       padding: clamp(40px, 5.8vw, 88px) 0 clamp(26px, 4vw, 60px);
@@ -64,7 +64,8 @@
       --columns: 1fr 1fr;
     }
 
-    .gallery-row:nth-child(7) {
+    .gallery-row:nth-child(7),
+    .gallery-row:nth-child(8) {
       --columns: 1.5fr 1.778fr;
     }
 
@@ -145,12 +146,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
     <header>
-      <a class="wordmark" href="/" aria-label="Gleitzsch home">GLEITZSCH<span class="dot" aria-hidden="true"></span></a>
+      <a class="wordmark" href="./" aria-label="Gleitzsch home">GLEITZSCH<span class="dot" aria-hidden="true"></span></a>
       <nav aria-label="Main navigation">
-        <a href="/">Project</a>
-        <a href="/gallery" aria-current="page">Gallery</a>
-        <a href="/support">Support</a>
-        <a href="/privacy">Privacy</a>
+        <a href="./">Project</a>
+        <a href="gallery" aria-current="page">Gallery</a>
+        <a href="help">How to use</a><a href="support">Support</a>
+        <a href="privacy">Privacy</a>
       </nav>
     </header>
     <main id="main">
@@ -194,13 +195,17 @@
           <a href="assets/gallery/figure-crt.png"><img src="assets/gallery/figure-crt.png" width="1080" height="720" loading="lazy" decoding="async" alt="A lone figure in an open landscape behind a dense CRT grid and dark horizontal signal bands"></a>
           <a href="assets/gallery/night-lights-scanlines.png"><img src="assets/gallery/night-lights-scanlines.png" width="1280" height="720" loading="lazy" decoding="async" alt="Streetlights glowing through a dark night scene, softened by scanlines and horizontal interference"></a>
         </div>
+        <div class="gallery-row">
+          <a href="assets/gallery/waterfront-rgb.png"><img src="assets/gallery/waterfront-rgb.png" width="1080" height="720" loading="lazy" decoding="async" alt="Waterfront lights at night broken into glowing red, green and blue cells"></a>
+          <a href="assets/gallery/coast-melt.png"><img src="assets/gallery/coast-melt.png" width="1280" height="720" loading="lazy" decoding="async" alt="Turquoise waves below a cloudy coastal city, with the shoreline stretched into vertical streams"></a>
+        </div>
       </div>
       <dialog class="photo-dialog" aria-label="Enlarged photograph">
         <form method="dialog"><button autofocus>Close</button></form>
         <div class="photo-dialog-content"></div>
       </dialog>
     </main>
-    <footer class="site-footer"><div class="footer-links"><span>A project by <a href="https://github.com/kirilenkobm">Bogdan Kirilenko</a></span><a href="/terms">Terms of Use</a><a href="https://mein.online-impressum.de/gleitzsch/">Impressum</a><a href="https://github.com/kirilenkobm/gleitzsch-site">GitHub</a><a href="https://t.me/gleitzsch">Telegram (in Russian)</a></div><p class="footer-place">Made with 🔮 in Berlin.</p><p class="footer-credit">With help from Codex and my ability to express what I feel.</p></footer>
+    <footer class="site-footer"><div class="footer-links"><span>A project by <a href="https://github.com/kirilenkobm">Bogdan Kirilenko</a></span><a href="terms">Terms of Use</a><a href="https://mein.online-impressum.de/gleitzsch/">Impressum</a><a href="https://github.com/kirilenkobm/gleitzsch-site">GitHub</a><a href="https://t.me/gleitzsch">Telegram (in Russian)</a></div><p class="footer-place">Made with 🔮 in Berlin.</p><p class="footer-credit">With help from Codex and my ability to express what I feel.</p></footer>
   </div>
   <script>
     const photoDialog = document.querySelector('.photo-dialog');

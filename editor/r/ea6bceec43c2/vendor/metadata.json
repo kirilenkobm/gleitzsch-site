@@ -1,0 +1,13 @@
+{
+  "name": "mediabunny",
+  "version": "1.66.5",
+  "license": "MPL-2.0",
+  "source": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz",
+  "archiveSHA256": "5ff58a9c422550422e75def409bf69e6f722eb49b4135b3d8a352d073547c198",
+  "runtimeDependencies": [],
+  "packageTypeOnlyDependencies": {
+    "@types/dom-webcodecs": "0.1.13",
+    "@types/dom-mediacapture-transform": "^0.1.11"
+  },
+  "bundleSHA256": "42d6f069c9a96836f97be3a93a5c4fdceb3695217e04a07bf345ae597c0dc9c4"
+}
