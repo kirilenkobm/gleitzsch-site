@@ -70,9 +70,16 @@ def build():
         raise SystemExit("Expected the GitHub project path in the source 404 page.")
     error_page.write_text(updated)
 
-    # APKs exceed the per-file limit and stay at the existing HTTPS download URL.
+    # Static rules first. APKs exceed the per-file limit and stay on GitHub Pages.
+    # Bare /downloads has no splat match, so it points at the Android install steps.
     (OUTPUT / "_redirects").write_text(
-        f"/downloads/* {DOWNLOAD_ORIGIN}:splat 302\n"
+        "\n".join([
+            "/favicon.ico /assets/favicon.png 301",
+            "/apple-touch-icon.png /assets/favicon.png 301",
+            "/downloads /support#android-alpha 301",
+            f"/downloads/* {DOWNLOAD_ORIGIN}:splat 302",
+            "",
+        ])
     )
 
     # Cloudflare reads _headers at the site root, not inside /editor/.
