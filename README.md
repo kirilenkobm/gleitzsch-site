@@ -10,7 +10,7 @@ No AI, just decades-old signal-processing algorithms running on your device’s 
 
 **iOS:** currently in administrative limbo with Apple, waiting to be able to offer a TestFlight beta. There is no date yet.
 
-**Web:** the **[photo and video editor](https://gleitzsch.com/editor/)** (version 4.10.19) runs on your computer in a WebGPU-capable browser. Open a photo or video, explore effects with Random, choose a preset or adjust your own mix. Save an image, record a moving photo or download an edited video. Processing stays on your device. [How to use Gleitzsch](https://gleitzsch.com/help).
+**Web:** the **[photo and video editor](https://gleitzsch.com/editor/)** (version 4.10.22) runs on your computer in a WebGPU-capable browser. Open a photo or video, explore effects with Random, choose a preset or adjust your own mix. Save an image, record a moving photo or download an edited video. Random follows your BPM with smooth transitions over 2, 4, 8 or 16 beats, plus TAP and SYNC. Processing stays on your device. [How to use Gleitzsch](https://gleitzsch.com/help).
 
 **Android:** an early **alpha 4.10.17 (36)** is available as a direct APK download: **30.2 MB · Android 10+ · ARM64**. It is not on Google Play yet. Video is currently silent. See [downloads and installation](https://gleitzsch.com/support#android-alpha).
 
