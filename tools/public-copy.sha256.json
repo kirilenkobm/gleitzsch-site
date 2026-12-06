@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "files": {
+    "404.html": "4e1b099a4c824eb9c52a53cbd51bb6979170f15ba52bc112da5d20eb842aeba4",
+    "gallery.html": "d28b20c70588d493d83362c78ca674c42f033aad9c93b88ed0350678197b9bc2",
+    "help.html": "51cabf78d465823345a1e03927b9b7ffd1a1831b45bdbabe111d48bbd4195fd9",
+    "index.html": "0a009a735fe70624251af0a845e9b31c92251736555804f7bdad6aaf1ba048b5",
+    "privacy.html": "7ead24b3aeab2f5ca449967f19eeb74188b06ca9e2f28c5ba733733b43ac09da",
+    "support.html": "db093620575b1b8073e638eb8f5429690cbf952b5df871fcb8d0028cfaa137c3",
+    "terms.html": "81ec991f1eab7387f3dd681f1087bc1eda582639bf55647fdb2c650e71dc5d56",
+    "README.md": "c81a53fb1c7e97500ffe045a574e6379bac1a2a630215230e780a43747940772"
+  }
+}

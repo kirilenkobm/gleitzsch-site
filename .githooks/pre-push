@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$remote_ref:$local_oid" in
+        refs/heads/main:0000000000000000000000000000000000000000) ;;
+        refs/heads/main:*) python3 "$root/tools/check-public-copy.py" --revision "$local_oid" ;;
+    esac
+done

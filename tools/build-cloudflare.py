@@ -16,6 +16,11 @@ MAX_FILES = 20_000
 
 def build():
     subprocess.run(
+        ["python3", str(ROOT / "tools/check-public-copy.py")],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
         ["python3", str(ROOT / "tools/site-assets.py"), "--check"],
         cwd=ROOT,
         check=True,
