@@ -1,0 +1,6 @@
+/* The common file action remains readable in either retained editor. */
+@media(max-width:600px) {
+  .topbar { height:auto; min-height:70px; flex-wrap:wrap; gap:12px; padding:14px 16px; }
+  .header-actions { margin-left:auto; flex-wrap:wrap; justify-content:flex-end; }
+  .header-actions .primary { font-size:14px; padding:10px 12px; gap:10px; }
+}

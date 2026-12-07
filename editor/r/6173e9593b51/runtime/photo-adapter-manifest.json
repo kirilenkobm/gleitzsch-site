@@ -1,0 +1,20 @@
+{
+  "parentBuildId": "5c6f112fb186",
+  "scope": "Qualified photo pipeline; same-origin file routing and explicit teardown only",
+  "qualifiedSources": {
+    "index.html": "864d6f35fa0685dbd36bd07e79fca9b1a91edf4fa6de7e25a0965fbabaf75f7b",
+    "styles.css": "acbb348ac489f788a9fb11434ae3565744fde1bb7e4bf2fd9bd0cf695747af82",
+    "src/app.js": "89b9599f3748753049d72b93f2e212917af05332a852074d321d052de98d4d97",
+    "src/bootstrap.js": "46ff20200e641326bd33b3280580c06bae84cb501ad5058891d9bee041062a17",
+    "src/worker.js": "0901af88ec6036ca8ddf4154cfb063f18b1ab099f8ea66841779d1b436c08af8"
+  },
+  "photoWorkerUnchanged": true,
+  "artifacts": {
+    "photo.html": "9260696c78e8bada319854babee5d80de0587596b24bb8b65f935f1442374017",
+    "photo-style.css": "acbb348ac489f788a9fb11434ae3565744fde1bb7e4bf2fd9bd0cf695747af82",
+    "runtime/src/photo-app.js": "8c39ed8273792df4f398949b834c6b804be08f637dc36cf19b92f4b2a5a0e34e",
+    "runtime/src/photo-bootstrap.js": "2552ebbcfabf958913bcfece4b0fd05f35367f01f43efbf80f8637ecc1629150",
+    "runtime/src/photo-worker.js": "0901af88ec6036ca8ddf4154cfb063f18b1ab099f8ea66841779d1b436c08af8",
+    "runtime/build.json": "b4147238143798bf7f9a3067edbc517a0269966c2c69ae61dbbce8da883eddc7"
+  }
+}
