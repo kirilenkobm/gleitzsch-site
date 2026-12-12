@@ -72,6 +72,8 @@ h2{font:bold 28px/1.15 Arial,sans-serif;letter-spacing:-.03em;margin:16px}
 h2 span{display:block;font:bold 18px/1.25 Arial,sans-serif;letter-spacing:0;margin-top:3px}
 h2 em{color:navy}
 .steps,.availability-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px}
+.availability-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+#availability-title{text-wrap:balance}
 .steps article,.alpha-download{background:white;box-shadow:var(--well);padding:3px}
 h3{font-size:18px;line-height:1.2;margin:12px}
 p{margin:11px 12px}
@@ -83,11 +85,17 @@ p{margin:11px 12px}
 .studies img+img{margin-top:8px}
 .alpha-download .actions,.alpha-download>.text-link{display:flex;margin:9px}
 .alpha-download .button{font-weight:bold;font-size:13px}
-.alpha-download summary{cursor:pointer;list-style:none}
-.alpha-download summary::-webkit-details-marker{display:none}
+.alpha-download>summary{cursor:pointer;list-style:none}
+.alpha-download>summary::-webkit-details-marker{display:none}
 .alpha-download .eyebrow::after{content:"+";margin-left:auto;padding-inline:5px;box-shadow:var(--raised);background:var(--face);color:black}
 .alpha-download[open] .eyebrow::after{content:"−"}
 .alpha-download .download-meta,.alpha-download .download-note{font-size:13px}
+.plugin-help{margin:10px 12px;font-size:13px}
+.plugin-help summary{cursor:pointer;color:#0000c0;text-decoration:underline;width:fit-content}
+.plugin-help p{margin:8px 0}
+#photoshop .download-note{margin-top:5px;color:#444}
+#photoshop .actions{margin-bottom:0}
+#photoshop:target>summary .eyebrow{outline:1px dotted white;outline-offset:-3px}
 .site-footer{text-align:center;padding:11px;font-size:13px}
 .footer-links{display:flex;justify-content:center;gap:4px 19px;flex-wrap:wrap}
 .site-footer p{margin:4px}
@@ -104,16 +112,17 @@ p{margin:11px 12px}
  .alpha-download:not([open]) h3{display:none}
  .hero .actions a{padding:5px 10px;font-size:14px}
 }
+@media(max-width:780px){
+ .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-width:530px;margin-inline:auto}
+}
 @media(max-width:640px){
  .hero{padding:14px 10px}
  .hero .eyebrow{font-size:clamp(10px,2.52vw,14px);letter-spacing:0}
  .hero h1{font-size:clamp(25px,7vw,40px);margin:8px 0}
  .hero h1 span{display:block}
  .intro{font-size:18px}
- .hero .actions{display:grid;grid-template-columns:1fr 1.38fr;gap:5px}
  .hero .actions a{padding:4px;font-size:clamp(12px,3.35vw,15px);gap:4px;line-height:1.2}
- .hero .actions .button{grid-column:span 2;font-size:15px}
- .hero .text-link .icon{width:22px;height:22px}
+ .hero .actions .icon{width:22px;height:22px}
  nav{justify-content:space-between}
  nav a{padding:7px 4px;font-size:clamp(12px,3.4vw,14px)}
  .demo video{height:auto;aspect-ratio:1086/720}
@@ -136,15 +145,18 @@ p{margin:11px 12px}
 }
 @media(max-width:355px){
  .hero .actions a{min-height:37px}
- .hero .actions .button{min-height:37px}
+ .hero .actions .icon{width:18px;height:18px}
  .hero{padding-block:8px}
  .hero h1{font-size:24px;margin-block:5px}
  .hero .intro{margin-bottom:6px}
  .status{font-size:11px}
 }
-@media(max-height:520px){
+@media(max-height:665px){
  #desktop{gap:9px;top:6px;max-height:calc(100vh - 55px);overflow-y:auto}
  #desktop .icon{width:26px;height:26px}
+ .menu{max-height:calc(100vh - 45px);overflow-y:auto}
+}
+@media(max-height:520px){
  .demo video{height:clamp(200px,52vh,280px)}
 }
 body.minimized #desktop{display:grid}
