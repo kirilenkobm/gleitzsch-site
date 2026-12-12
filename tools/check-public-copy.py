@@ -141,6 +141,40 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def check_release_versions(read_bytes):
+    """Match the current downloads and their labels to the packaged Web release."""
+    release = json.loads(read_bytes("editor/release.json"))
+    build = json.loads(read_bytes("editor/build.json"))
+    version = release["version"]
+    if (
+        not re.fullmatch(r"4\.[0-9]+\.[0-9]+", version)
+        or any(release[key] != build[key] for key in ("version", "buildId", "revision"))
+        or release["dirty"] or build["dirty"]
+    ):
+        raise SystemExit("Expected one clean Web release")
+
+    home = read_bytes("index.html").decode("utf-8")
+    readme = read_bytes("README.md").decode("utf-8")
+    codes = re.findall(r"Version " + re.escape(version) + r" \(([0-9]+)\) · Android", home)
+    if len(codes) != 1:
+        raise SystemExit(f"Android must match Web {version}")
+
+    # The protected wording check also validates the CCX manifest and its links.
+    apk = f"Gleitzsch-{version}-alpha-arm64.apk"
+    for text, fields in (
+        (home, (f"Web {version}.", f"Version {version} · Photoshop",
+                f'href="downloads/{apk}"', f'href="downloads/{apk}.sha256"')),
+        (readme, (f"(version {version})", f"**alpha {version} ({codes[0]})**")),
+    ):
+        for field in fields:
+            if text.count(field) != 1:
+                raise SystemExit(f"Missing or inconsistent release field: {field}")
+
+    digest = hashlib.sha256(read_bytes("downloads/" + apk)).hexdigest()
+    if read_bytes(f"downloads/{apk}.sha256") != f"{digest}  {apk}\n".encode():
+        raise SystemExit("Android installer checksum mismatch")
+
+
 def verify(revision=None):
     def read_bytes(name):
         return git("show", f"{revision}:{name}") if revision else local_bytes(name)
@@ -163,6 +197,7 @@ def verify(revision=None):
             failures.append(f"Public wording changed: {name}")
     if failures:
         raise SystemExit("\n".join(failures) + "\nKeep release changes within metadata. Editorial changes require an explicit owner request and a reviewed baseline update.")
+    check_release_versions(read_bytes)
     print(f"Verified protected public wording in {len(public)} files" + (f" at {revision}." if revision else "."))
 
 
