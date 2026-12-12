@@ -1,0 +1,32 @@
+/* Shared photo/video layout: reserve the centre for the image. */
+.notice:empty { min-height: 0; margin: 0; }
+.adjustments .random-tempo { flex: none; margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--line); gap: 12px; }
+.adjustments .random-levels { width: 100%; flex-direction: column; gap: 12px; }
+.adjustments .bpm-control { width: 100%; min-width: 0; flex: none; }
+.adjustments .random-tempo .tempo-actions { margin-left: auto; }
+
+@media (min-width: 841px) {
+  body:has(> .workspace) { height: 100dvh; display: flex; flex-direction: column; }
+  .topbar { height: 64px; flex-shrink: 0; }
+  .bottom-bar, .site-move { flex-shrink: 0; }
+  .startup, .workspace { flex: 1; height: auto; min-height: 0; }
+  .viewer { padding: 8px 20px; overflow-y: auto; scrollbar-width: thin; }
+  .viewer > :not(.stage) { flex-shrink: 0; }
+  .viewer-heading { gap: 8px; }
+  #photo-name, #clip-name { min-width: 0; flex: 1; }
+  .stage { flex: 1 0 0; min-height: min(320px, 55dvh); }
+  .transport { margin-top: 8px; gap: 8px; }
+  .view-actions, .geometry-actions { gap: 8px; }
+  .video-controls { margin-top: 8px; gap: 8px; }
+  .viewer-footer { min-height: 18px; margin-top: 6px; }
+  .adjustments { overflow-y: auto; scrollbar-width: thin; }
+  .adjustments > * { flex-shrink: 0; }
+  .adjustments-heading { position: sticky; top: 0; z-index: 5; padding: 16px 20px; background: var(--panel); }
+  .control-groups { flex: none; height: auto; overflow: visible; }
+  .random-settings { height: auto; min-height: 0; }
+  .random-settings-list { overflow: visible; }
+  .tape-panel { max-height: none; overflow: visible; }
+}
+
+/* Fullscreen owns the viewport, including when the editor itself scrolls. */
+.stage:fullscreen { flex: none; min-height: 0; }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://gleitzsch.com/editor/">
+    <meta name="robots" content="noindex, follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Gleitzsch · Photo and video editor</title>
+    <meta name="description" content="Online glitch photo and video editor. On-device effects, looping video up to 10 minutes, seeded Random and PNG or MP4 download. No uploads or account.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./router.css">
+  <script type="module" src="./router.js"></script>
+    <meta property="og:title" content="Gleitzsch · Photo and video editor">
+    <meta property="og:description" content="Online glitch photo and video editor. On-device effects, looping video up to 10 minutes, seeded Random and PNG or MP4 download. No uploads or account.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gleitzsch.com/editor/">
+    <meta property="og:image" content="https://gleitzsch.com/assets/social-doorway-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gleitzsch — a silhouette in a doorway with violet and yellow signal interference; gleitzsch.com">
+    <meta name="twitter:card" content="summary_large_image">
+<script defer src="./site-move.js"></script>
+</head>
+<body>
+  <iframe id="editor-frame" src="./photo.html" title="Gleitzsch editor" allow="fullscreen" allowfullscreen></iframe>
+  <input id="media-file" type="file" accept="image/jpeg,image/png,video/*,.mp4,.mov,.webm,.m4v" hidden>
+  <aside id="router-feedback" hidden>
+    <p id="router-status" role="status" aria-live="polite"></p>
+    <button id="router-open" type="button">Open photo or video</button>
+  </aside>
+</body>
+</html>
