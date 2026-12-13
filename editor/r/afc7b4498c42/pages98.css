@@ -1,0 +1,121 @@
+.page-symbols,.help-symbols{position:absolute;width:0;height:0;pointer-events:none}
+.retro-pages .wordmark{min-width:0}
+.retro-pages .wordmark span,.retro-pages .taskbar [data-open] span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.retro-pages .caption button{flex:none}
+.retro-pages .taskbar [data-open]{min-width:0;width:min(195px,40vw)}
+.retro-pages .taskbar time{white-space:nowrap;flex:none}
+.retro-pages nav a[aria-current]{box-shadow:var(--ridge)}
+.retro-pages .site-footer{overflow-wrap:anywhere}
+.reader-tools{position:sticky;top:0;display:flex;align-items:center;gap:2px;box-shadow:inset 0 1px #808080,inset 0 2px white,inset 0 -1px white,inset 0 -2px #808080;background:silver;padding:5px 3px;z-index:3}
+.reader-tools::before{content:'';height:35px;width:3px;box-shadow:inset 1px 1px white,inset -1px -1px #808080;margin-right:4px}
+.reader-tools button{display:flex;flex-direction:column;justify-content:center;line-height:1;font-size:12px;gap:3px;min-width:59px;min-height:45px;padding:3px 6px;box-shadow:none}
+.reader-tools button:hover{box-shadow:var(--raised);background:silver}
+.reader-tools button:active{box-shadow:var(--well)}
+.reader-tools .icon{width:21px;height:21px}
+.reader{display:flex;align-items:flex-start;gap:6px;padding:4px 0 0}
+#topics{position:sticky;top:59px;width:clamp(238px,24.5%,300px);flex:none;font-size:13px;line-height:1.3}
+.tabs{display:flex;gap:1px;align-items:end;padding:0 3px}
+.tabs button{position:relative;min-height:25px;padding:4px 13px;border-radius:4px 4px 0 0;box-shadow:inset 1px 1px white,inset -1px 0 #404040,inset -2px 0 #808080}
+.tabs button[aria-pressed=true]{min-height:28px;bottom:-1px;z-index:1;background:silver;box-shadow:inset 1px 1px white,inset -1px 0 #808080}
+.side-panel{box-shadow:var(--raised);padding:7px;min-width:0}
+#tree,#results{box-shadow:var(--well);background:white;min-height:160px;padding:6px;max-height:calc(100svh - 160px);overflow:auto}
+.side-panel a{display:flex;gap:4px;align-items:flex-start;text-decoration:none;color:black;padding-block:2px}
+.side-panel span{padding:1px 3px}
+.side-panel a[aria-current] span,.side-panel a:hover span,.side-panel a:focus-visible span{background:navy;color:white}
+.side-panel .icon{width:16px;height:16px;margin-top:1px}
+.side-panel .level-0{font-weight:bold}
+.side-panel .level-1,.side-panel .level-2{position:relative;margin-left:7px;border-left:1px dotted gray;padding-left:9px}
+.side-panel .level-2{margin-left:24px}
+.side-panel :is(.level-1,.level-2)::before{position:absolute;content:'';width:8px;top:11px;left:0;border-top:1px dotted #808080}
+#keyword{font:inherit;background:white;box-shadow:var(--well);border:0;width:100%;margin:5px 0 7px;padding:6px}
+#results{max-height:calc(100svh - 230px)}
+.reader .document{flex:1;min-width:0;background:white;box-shadow:var(--well);padding:2px 2px 20px;line-height:1.5;overflow-wrap:anywhere;--gut:clamp(16px,2.4vw,36px)}
+.document h1,.document h2,.document h3,.document .help-control,.document section,.document dt,.document li,.document p{scroll-margin-top:68px}
+.document :focus-visible{outline:1px dotted black}
+.reader .document h1{font:bold clamp(28px,3vw,39px)/1.13 Arial,sans-serif;letter-spacing:-.04em;margin:0 0 16px;background:#ffffd4;padding:18px var(--gut);border-bottom:1px solid #808080;display:block}
+.document h1 .icon{width:36px;height:36px;margin:0 12px 4px 0}
+.document h1 em{font-style:normal;text-shadow:-.045em 0 #00ffff,.045em 0 #ff0090}
+.document .doc-meta{margin:0;background:#ffffd4;color:#000080;padding:15px var(--gut) 0;font:700 13px/1.35 "Courier New",monospace;text-transform:uppercase;letter-spacing:.04em}
+.document .doc-meta+h1{padding-top:7px}
+.document p,.document dl,.document ol,.document ul,.document .actions{margin:12px var(--gut)}
+.document p,.document li,.document dd{max-width:95ch}
+.document .intro{font:italic 20px/1.32 "Times New Roman",serif}
+.document .actions{display:flex;gap:6px}
+.document .actions a{padding:6px 12px;min-height:35px;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:black;box-shadow:var(--raised);background:silver}
+.document .actions a:hover{background:#d6d6d6}
+.document .actions a:active{box-shadow:var(--well)}
+.document .actions a:first-child{font-weight:bold;outline:1px solid #000}
+.document .actions .icon{width:22px;height:22px}
+.document h2{color:navy;border-bottom:1px solid silver;font:bold 22px/1.2 Arial,sans-serif;letter-spacing:-.025em;margin:24px var(--gut) 8px;padding:0 0 6px}
+.document .help-steps{padding:0;list-style:none}
+.document .help-steps li{position:relative;max-width:none;padding:2px 0 5px 124px;margin-bottom:8px}
+.document .number{position:absolute;top:4px;left:0;width:110px;display:inline-block;font:bold 12px/1.25 'Courier New',monospace;padding:5px 6px}
+.document h3{margin:1px 0 6px;font-size:17px}
+.document .help-steps p{margin:4px 0}
+.document dt{font-weight:bold;font-size:15px;margin-top:15px}
+.document dd{margin:2px 0 10px}
+.document .help-control{display:grid;grid-template-columns:clamp(155px,26%,205px) 1fr;gap:12px;padding:13px 0;border-top:1px solid #c0c0c0}
+.document .help-control dt{display:flex;align-items:flex-start;gap:7px;margin:0;line-height:1.35}
+.document .help-control dd{margin:0}
+.document .help-icon{padding:4px;box-shadow:var(--raised);background:#c0c0c0;flex:none;width:29px;height:29px}
+.document small{display:block;font:12px/1.45 Tahoma,Geneva,Arial,sans-serif;color:#404040}
+.document .help-caption{color:#404040}
+.document .notice{background:#ffffcc;border:1px solid #808080;padding:10px 12px}
+.document li{margin:5px 0}
+.reader .document:not(.help-document) ol{padding-left:21px}
+.page-404 .shell{max-width:590px;margin-top:10svh}
+.page-404.maximized .shell{margin-top:0;max-width:none}
+.page-404 .document{padding:10px;text-align:center}
+.page-404 .document .eyebrow{display:block;background:transparent;color:navy;font:bold 14px 'Courier New',monospace}
+.page-404 .document h1{font-size:clamp(26px,4vw,38px)}
+.page-404 .document .intro{font:inherit;margin:18px 0 22px}
+.page-404 .document .button{outline:1px solid black}
+@media(max-width:760px){
+ .reader-tools{position:sticky;top:0}
+ .reader-tools button{min-width:54px}
+ #browse{display:none}
+ .reader{display:block}
+ #topics{z-index:2;position:sticky;top:55px;width:100%;padding:0 3px 5px;background:silver}
+ #tree,#results{min-height:80px;max-height:min(37svh,240px)}
+ #keyword{font-size:16px}
+ .reader .document{--gut:15px}
+ .document .intro{font-size:18px}
+ .document .help-steps li{padding-left:0;margin-bottom:14px}
+ .document .number{position:static;width:auto;margin-bottom:7px}
+ .document .help-control{grid-template-columns:100%;gap:6px}
+ .document .help-control dt{align-items:center}
+ .document .actions a{padding:6px 9px}
+ .document .help-icon{width:35px;height:35px}
+ .document h1 .icon{width:28px;height:28px;margin-right:7px}
+ .document h2{font-size:21px}
+ .reader .document h1{font-size:clamp(23px,6.6vw,29px)}
+ .page-404 .document h1 .icon{display:block;margin:0 auto 10px}
+}
+@media print{
+ body.retro-pages{background:white;padding:0}
+ .retro-pages .shell,.retro-pages .document{background:white;box-shadow:none}
+ .retro-pages :is(.reader-tools,.taskbar,header,#desktop,.menu,#topics,.skip){display:none!important}
+ .reader{display:block}
+ .document .number{color:black;padding-left:0}
+ .document .help-control,.document li{break-inside:avoid}
+}
+.reader .document .doc-meta{max-width:none}
+.document .actions .button:focus-visible{outline:2px solid navy;outline-offset:2px}
+@media(max-width:760px){
+ .reader-tools button[aria-expanded=true]{box-shadow:var(--well);background:#dfdfdf}
+ .reader .document .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .document .actions a{font-size:13px;text-align:center;line-height:1.25;min-height:44px}
+ .reader .document .actions .icon{width:24px;height:24px}
+ .page-help .document h1 em{white-space:nowrap}
+ .document .help-control dt{gap:9px}
+}
+.document .actions a{text-wrap:balance}
+@media(max-width:760px){
+ .page-help .document .actions a{padding-inline:4px;gap:4px;font-size:12px}
+ .page-help .document .actions .icon{width:20px;height:20px}
+}
+@media(max-width:360px){
+ .retro-pages .wordmark{font-size:12px}
+ .page-help .document .actions a{padding-inline:3px;gap:3px}
+ .page-help .document .actions .icon{width:18px;height:18px}
+}
