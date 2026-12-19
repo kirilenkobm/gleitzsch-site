@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="assets/site.4c26ff7856b6.css">
   <link rel="stylesheet" href="assets/pages98.5300c1a4cdea.css">
   <script defer src="assets/pages98.eeb342817b14.js"></script>
-  <link rel="stylesheet" href="assets/story.b399f57b6631.css">
+  <link rel="stylesheet" href="assets/story.008d4c190827.css">
   <script defer src="assets/story.43c0dc0fac8f.js"></script>
   <link rel="stylesheet" href="assets/story-nav.df5a0dea4c4e.css">
 </head><body class="retro-pages page-story"><a class="skip" href="#main">Skip to content</a><svg width="0" height="0" class="page-symbols" aria-hidden="true">
@@ -78,7 +78,7 @@
 </svg>
 <main id="main">
   <div class="paper-tools">
-    <details class="contents"><summary><svg class="icon" aria-hidden="true"><use href="#i-side"/></svg>Contents</summary><div><a href="#screen">What business problem did I try to solve?</a><a href="#pixel">A very bad model</a><a href="#mp3">A black-and-white MP3</a><a href="#weather">Some samples</a><a href="#camera">What did I need the MP3 for, anyway?</a><a href="#photoshop">Back in Photoshop</a><a href="#pause">Why put a pause button on a photograph?</a></div></details>
+    <details class="contents"><summary><svg class="icon" aria-hidden="true"><use href="#i-side"/></svg>Contents</summary><div><a href="#screen">What business problem did I try to solve?</a><a href="#pixel">A very bad model</a><a href="#mp3">A black-and-white MP3</a><a href="#weather">Some samples</a><a href="#camera">What did I need the MP3 for, anyway?</a><a href="#photoshop">Back in Photoshop</a><a href="#pause">Why put a pause button on a photograph?</a><a href="#finished">“I’m just testing it.”</a><a href="#headset">One more thing…</a></div></details>
     <button class="print" hidden><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
     <div class="chapters" hidden>
       <button aria-label="Previous section" data-back>▲</button>
@@ -94,44 +94,53 @@
       <p class="answer"><em>Not a single one.</em></p>
     </div>
     <div class="prose">
-      <p>I believe pretty much everyone who happens to be reading this, be you a carbon-based or a silicon-based form of life, has heard of what is commonly referred to as “glitch art”.</p>
-      <p>It wasn’t invented yesterday. Or ten years ago, for that matter. I suspect glitch art is about thirty seconds younger than the first piece of machinery sophisticated enough to malfunction.</p>
-      <p>I do have one problem, though. If I like something, I also want to be able to make it myself. So in 2016 I decided I needed a tool to turn my own photos into glitch art.</p>
-      <p>I like making pictures in general. Sometimes I just sit down and draw. I worked part-time as a nightclub photographer while I was at university, so I’ve spent a ridiculous amount of time looking at photographs and editing them.</p>
+      <p>I believe pretty much everyone who happens to be reading this, be you a carbon-based or a silicon-based form of life, has heard of glitch art.</p>
+      <p>It wasn’t invented yesterday. Or ten years ago. I suspect glitch art is about thirty seconds younger than the first piece of machinery sophisticated enough to malfunction.</p>
+      <p>I do have one problem, though. If I like something, I also want to be able to make it myself.</p>
+      <p>I like making pictures in general. Sometimes I just sit down and draw. I worked part-time as a nightclub photographer when I was a student, so I’ve spent a ridiculous amount of time looking at photographs and editing them.</p>
     </div>
     <figure><a class="plate" href="assets/story/screen.jpg" aria-haspopup="dialog"><img src="assets/story/screen.jpg" width="800" height="600" fetchpriority="high" alt="A figure at a café table looks down at a black rectangle edged with colour"></a></figure>
+    <div class="afterword" id="ought">
+      <p>With glitch art, the answer to “How did you do that?” is often “I wrote a little program.” Or you have to own a particular model of VCR with a very particular thing wrong with it. Or somebody recommends an app you can buy.</p>
+      <p>And what exactly is wrong with the app? That it doesn’t do what I want? Or that somebody else wrote it? In software development we call this <em>Not Invented Here</em> syndrome. “Somebody else wrote it” is generally considered a lousy reason to write your own. When it comes to aesthetics, I think it’s a perfectly good one.</p>
+      <p>Some things exist and really shouldn’t. Others don’t, and I sincerely hope it stays that way. Then there are things that so obviously ought to exist that sooner or later somebody makes them. It’s like reality has already left a space for them, the exact shape of the missing puzzle piece.</p>
+      <p>Take Kavinsky’s <em>Nightcall</em>. Apparently it came out in 2010. How is that possible? I could’ve sworn it had been around since the eighties. Early nineties at the latest. How the hell did people drive home at three in the morning in 1987? I like to think there’d been a <em>Nightcall</em>-shaped hole in reality for years and one night Kavinsky got fed up with driving around it.</p>
+      <p>Anyway, by 2016 I was convinced there should be a single tool for making every kind of glitch I’d ever seen. Something I could just open and use. Whether anyone else needed it was beside the point. I had some very specific ideas about how it should work and I was the only person who knew what they were. So I had to make it.</p>
+      <p>It’s called Gleitzsch. These days it’s a camera, a browser-based photo and video editor, a Photoshop plug-in and, apparently, an art project.</p>
+    </div>
   </section>
 
   <section id="pixel" class="spread reverse">
     <h2>A very bad model</h2>
     <div class="prose">
-      <p>Around the same time I was moving from molecular biology into bioinformatics and needed to learn Python. This was back when you had to write code yourself. As in, literally open a text editor and type Python into it.</p>
+      <p>Around the same time I was moving from molecular biology into bioinformatics and needed to learn Python. This was back when you had to write code yourself. As in, literally open a text editor and type Python into it. Like a psycho, by 2026 standards. Completely normal in 2016.</p>
       <p>So my first attempt was a little command-line tool. I took some of my photos, made them glitchy in Photoshop and used the pairs to train a very bad gradient boosting model.</p>
       <p>Yes, I specifically needed a bad one.</p>
-      <p>Given a small square of pixels from the original and a few other things about the picture, it had to guess the colour of the corresponding pixel in the Photoshop version. If it got every pixel right, well, I already had that picture.</p>
+      <p>Given a small square of pixels from the original and a few other things about the picture, it had to guess the color of the corresponding pixel in the Photoshop version. If it got every pixel right, well, I already had that picture.</p>
       <p>I added a bit of interlacing with NumPy. Nothing fancy.</p>
     </div>
     <figure><a class="plate" href="assets/story/crossing.jpg" aria-haspopup="dialog"><img src="assets/story/crossing.jpg" width="864" height="576" loading="lazy" alt="An orange light at an empty crossing opposite electric blue windows"></a></figure>
-    <p class="afterword">I was very pleased with myself, though. It was one of the first programs I’d written that I actually wanted to use. I’d never felt that way about bubble sort.</p>
+    <p class="afterword">I was pretty happy with myself. It was one of the first programs I’d written that I actually wanted to use. I’d never felt that way about bubble sort.</p>
   </section>
 
   <section id="mp3" class="spread">
     <h2>A black-and-white MP3</h2>
     <div class="prose">
       <p>Around 2017, I saw someone on Twitter take the bytes of a black-and-white photograph and pass them off as sound. They compressed it to MP3, decoded it and looked at the result as a picture again.</p>
-      <p>The damage looked oddly analogue. I tried to reproduce it in Photoshop and got it almost right.</p>
-      <p>That “almost” was the reason for my second attempt.</p>
-      <p>Another Python script. This time the algorithm went roughly as follows.</p>
-      <code class="algorithm">image → NumPy array → flatten → WAV → MP3 → mess with compression parameters → decompress → bytes → reshape → mess with pixels a bit more → image</code>
-      <p>Wait.</p>
-      <p>Oh. This is it.</p>
-      <p>Nice.</p>
+      <p>The damage looked oddly analog. I tried to reproduce it in Photoshop and didn’t even come close. Everything I did looked too digital.</p>
+      <p>That “too digital” was the reason for my second attempt. Another Python script. It went something like this.</p>
+      <code class="algorithm">image → NumPy array → flatten → pretend it’s audio → mess with the MP3 compression settings → encode → decode → reshape → mess with the pixels a bit more → image</code>
+      <p>LAME, FFmpeg and a collection of increasingly questionable Python scripts did most of the work. How do you draw the effects of MP3 compression in Photoshop? And what does an echo look like? While your photograph is a sound, you can just add one and see.</p>
     </div>
-    <figure><a class="plate" href="assets/story/hide.jpg" aria-haspopup="dialog"><img src="assets/story/hide.jpg" width="1080" height="645" loading="lazy" alt="A green line cuts through the word HIDE over a faint tree line"></a></figure>
+    <figure class="diptych">
+      <a class="plate" href="assets/story/hide.jpg" aria-haspopup="dialog"><img src="assets/story/hide.jpg" width="1080" height="645" loading="lazy" alt="A green line cuts through the word HIDE over a faint tree line"></a>
+      <a class="plate" href="assets/story/autobahn.jpg" aria-haspopup="dialog"><img src="assets/story/autobahn.jpg" width="1080" height="802" loading="lazy" alt="Red and blue fringes around a motorway sign for Dresden against a pink sky"></a>
+    </figure>
     <div class="afterword">
-      <p>FFmpeg did the audio part. How would you go about drawing the effects of MP3 compression in Photoshop? And what does an echo look like? While your photograph is a sound, you can just add one and have a look.</p>
-      <p>It reminded me of an old CRT television losing its signal, or a VHS tape getting chewed up. I’d always loved that look. Now I could get it on my own photos if I spent long enough tweaking the parameters of a Bash script.</p>
-      <p>I even made my first website for it. I had to figure out Flask and configure nginx myself. The website malfunctioned all the time.</p>
+      <p>It reminded me of an old CRT television or a VHS tape getting chewed up. I hadn’t realized how nostalgic I was for the days when the red and blue channels couldn’t agree on where a road sign ended. I could probably fix the sign for Dresden in Photoshop.</p>
+      <p>Now I could get that look on my own photos if I spent long enough tweaking the parameters of a Bash script.</p>
+      <p id="name">When I decided to make a website for it, I had to call it something. I was about to move to Germany, and <em>Gleitzsch</em> looked like a perfectly reasonable German spelling of a word that didn’t exist. I also figured I’d pick up German in no time. Almost ten years later, I still like the name.</p>
+      <p>It was my first website. I had to figure out Flask and configure nginx myself. The website malfunctioned all the time.</p>
     </div>
   </section>
 
@@ -143,50 +152,49 @@
       <figure><a class="plate" href="assets/story/trees.jpg" aria-haspopup="dialog"><img src="assets/story/trees.jpg" width="800" height="533" loading="lazy" alt="Vertical bands of colour mingle with tree trunks beside a path"></a></figure>
       <figure><a class="plate" href="assets/story/train.jpg" aria-haspopup="dialog"><img src="assets/story/train.jpg" width="1080" height="713" loading="lazy" alt="A bright horizontal stripe runs past people under a canopy"></a></figure>
     </div>
-    <p>I’ve never thought a photograph was automatically better for having been shot on film. I feel much the same about glitch. Sometimes, though, I look at a picture and think it could really use a very particular kind of malfunction.</p>
-    <p>Some of my more boring photos look much better that way. With others it takes me ten minutes to realise I liked the original.</p>
+    <p id="why">What do I like about glitch art in the first place? Sometimes I look at a picture and feel like I’ve seen the place in a dream. Or caught a glimpse of a slightly different version of reality. Sometimes I get nostalgic for something that never happened.</p>
+    <p>It’s a bit like film photography. I don’t think shooting on 35mm film automatically makes a photo any better. Sometimes I suspect it’s a way of covering up a lack of photographic skill. “Well, <em>at least</em> it was shot on film.”</p>
+    <p>But yes, some scenes just look better on film. I especially like what it does with soft, diffused light. For a studio portrait with hard, high-contrast lighting, I’d probably reach for a digital camera.</p>
+    <p>I feel the same way about glitch. Some photos I’d leave exactly as they are, but in others the damage makes me see things that weren’t there. I know there’s no tram in that photo of the crossing, for example, but looking at it now I can almost see one going by.</p>
   </section>
 
   <section id="camera" class="column">
     <h2>What did I need the MP3 for, anyway?</h2>
-    <p>I abandoned the project in 2018 or 2019. It crossed my mind again in 2024, I think. By then I was a proper software engineer.</p>
-    <p>MP3 had been my way into signal processing. By then I knew enough to try messing with the frequencies directly. Take a Fourier transform of the image, change a few things and put the image back together. I could leave out the whole business with the sound.</p>
-    <p>In the eight years since my first attempt, phones had acquired much faster CPUs and GPUs. Surely I could do this in real time on an iPhone?</p>
-    <p>I made a camera app using an Apple framework with the very promising name of Accelerate.</p>
-    <p>I got about two frames per second.</p>
-    <p>My memory gets a bit more reliable here because I have Git. These are two consecutive commit messages from 18 May 2025.</p>
-    <pre class="commits"><code><time>15:00</time>  microoptimisation
-<time>15:47</time>  microopt - dosnthelp</code></pre>
-    <p>I played with the camera for a bit, got tired and put it away again.</p>
+    <p>I abandoned the project in 2018 or 2019. Or so I thought until I went through my old repositories while writing this. Apparently by 2020 I was on <em>Gleitzsch version 4</em>. The README starts with “Here we go again.” In 2023 I was already experimenting with Fourier transforms in C. I’m a lot better at abandoning projects than I am at leaving them alone.</p>
+    <p>MP3 had been my way into signal processing. Now I could mess with the frequencies directly. Take a Fourier transform, change a few things and put the image back together. Skip the whole part with the sound. By 2025 I was writing software for a living, and in the eight years since that tweet, phones had gotten much faster CPUs and GPUs. How hard could it be to do this in real time on an iPhone?</p>
+    <p>I made a camera app using an Apple framework with the very promising name of Accelerate. I got about two frames per second. With a little more optimization, maybe three or four.</p>
+    <p>There were bottlenecks everywhere. I spent some time fighting with Metal, writing what looked to me like C with a few extra bells and whistles. I knew in principle how to make the camera faster. But I spent all day writing a completely different kind of software, and by the time I got to the “evening” part of “evening project” I rarely had enough brain left to learn GPU programming.</p>
+    <p>So I put the camera away again, thinking, “I’ll have to figure out GPUs sooner or later. Later.”</p>
   </section>
 
   <section id="photoshop" class="column">
     <h2>Back in Photoshop</h2>
-    <p>In 2026 I picked it up again, this time with the help of an AI coding assistant. I got a little carried away.</p>
-    <p>We took filters apart and got them running faster on the GPU. I spent less time fiddling with individual bytes and a lot more time going, “I like that. That’s awful. Hang on, go back a bit.”</p>
-    <p>When Apple turned down my application to join the Apple Developer Program, I started wondering where else a glitch could live. That’s how I ended up with an Android camera, a photo and video editor in a web browser and a Photoshop plug-in.</p>
-    <p>I can now open Photoshop and run the very thing I used to sit there trying to draw.</p>
-    <p>Had someone told me in 2017 that I’d eventually be able to write my own Photoshop plug-in, I would’ve been extremely happy about it. I also wouldn’t have believed them.</p>
-    <p>I mean, I knew Photoshop plug-ins existed. The questionable part was me writing one.</p>
-    <p>For my first attempt I needed a machine learning model to be very bad at guessing the colour of a pixel. Ten years later I needed one to be good at writing code.</p>
-    <p><em>Insanely good.</em></p>
+    <p>In 2026 I gave up on the idea that I had to write all of it myself. Two years earlier, when someone said “I can write better code than AI,” I’d think, “Fair enough, but it’ll still save you a lot of time if you use it right.” By September 2026, with GPT-6 Astra in Codex and reasoning effort set to <em>xhigh</em>, I was getting skeptical about the “I can write better code” part. There went my “Well, it’s too hard” excuse.</p>
+    <p>That fall I bought a ChatGPT Pro subscription and sent Astra something along the lines of “Here’s my old project. Make it faster. Use GPU shaders wherever it makes sense. Check that we’re not copying frames from the CPU to the GPU and straight back again for no good reason. There has to be a decent way to handle the camera feed,” blah blah blah. About half an hour later, as I remember it, I had a camera running at over 20 fps at 480p on my iPhone. Magic. I’d only opened Xcode once to set things up.</p>
+    <p>I spend a lot less time looking at the code these days. I spend a lot more time looking at what it does to a photograph. “I like that. That’s awful. Hang on, go back a bit.”</p>
+    <p>So much for the <em>Not Invented Here</em> syndrome. Apparently I’m perfectly happy to have somebody else write the code, provided I get to decide exactly how far the red goes past the edge of the sign for Dresden.</p>
+    <figure class="diptych" id="pixel-art">
+      <a class="plate" href="assets/story/facade.jpg" aria-haspopup="dialog"><img src="assets/story/facade.jpg" width="720" height="960" loading="lazy" alt="Scan lines bend the windows of a dark corner building against a pale sky"></a>
+      <a class="plate" href="assets/story/pixels.jpg" aria-haspopup="dialog"><img src="assets/story/pixels.jpg" width="720" height="960" loading="lazy" alt="A night street in blocks of dark grey and amber, with lit windows in the distance"></a>
+      <figcaption>I know pixel art is a different thing, but that look does something to me too. So why not put it in Gleitzsch while I’m at it? The hardest part was explaining to Astra what I meant. “No, you can’t just chop the picture up into bigger squares. I want a limited palette, some dithering, a little more contrast here so that line doesn’t disappear…”</figcaption>
+    </figure>
+    <p>When I couldn’t get into the Apple Developer Program (<a href="#apple">see Apple’s reply below</a>), I started wondering where else a glitch could live. An Android camera? I’d never written anything for Android. I was worried about the whole zoo of different devices, but some smart people had already worried about that and written CameraX. A photo editor in a browser? Yeah, I could probably have written one myself. In a couple of hours? Unlikely. Video came later. A Photoshop plug-in? Thank God all I had to do to get the first version working was ask Codex and correct it… what, four times?</p>
+    <p>I can now open Photoshop and run the very thing I used to sit there trying to draw. If you’d told me that in 2017, I’d have been very happy. I also wouldn’t have believed you. I knew Photoshop plug-ins existed. The questionable part was me writing one.</p>
+    <p>For my first attempt I needed a machine learning model to be very bad at guessing the color of a pixel. Ten years later I needed one to be good at writing code. <em>Insanely good.</em></p>
   </section>
 
-  <section id="pause" class="spread">
+  <section id="pause" class="column">
     <h2>Why put a pause button on a photograph?</h2>
-    <div class="prose">
-      <p>There are an awful lot of ways to damage a picture and call it glitch art.</p>
-      <p>Some I remember from actual equipment misbehaving. The whole picture rolling up the screen of a CRT television, for instance, or the bottom of a VHS recording going sideways. Others came from somewhere else entirely. Giving a photograph an echo, for example. Somehow that looked familiar too.</p>
-      <p>Whenever I liked the way a picture fell apart, I tried to reproduce it in Gleitzsch. Each new effect gave me a few more parameters to play with.</p>
-      <p>Then it occurred to me that, of the two of us sitting at this desk, the computer was probably better qualified to try random combinations of numbers. I was happy to look at the pictures.</p>
-      <div id="random">
-        <p>And there was <em>Random</em>.</p>
-        <p>And I saw that it was good.</p>
-        <p>By the time I hit Pause, it wasn’t.</p>
-      </div>
+    <p>There are a lot of ways to damage a picture and call it glitch art. Some I remember from actual equipment misbehaving, like the picture rolling up the screen of a CRT television or the bottom of a VHS recording going sideways. With others I couldn’t tell you what exactly was supposed to be broken.</p>
+    <p>Whenever I liked the way a picture fell apart, I tried to reproduce it in Gleitzsch. Each new effect gave me a few more parameters to play with. And of course I made some presets for when you know exactly what kind of damage you want.</p>
+    <div class="preset-examples">
+      <figure><a class="plate" href="assets/story/cathode-fever.png" aria-haspopup="dialog"><img src="assets/story/cathode-fever.png" width="720" height="1079" loading="lazy" alt="A silhouette against blue and white lights seen through a grid of glowing red, green and blue dots"></a><figcaption>Cathode Fever</figcaption></figure>
+      <figure><a class="plate" href="assets/story/soft-tape.png" aria-haspopup="dialog"><img src="assets/story/soft-tape.png" width="1080" height="720" loading="lazy" alt="A yellow machine glows in the snow, its edges softened by horizontal streaks of light"></a><figcaption>Soft Tape</figcaption></figure>
     </div>
-    <figure>
-      <div class="movie">
+    <p id="random">Most of the time I didn’t. Then it occurred to me that of the two of us sitting at this desk, the computer was probably better qualified to try random combinations of numbers. I was happy to look at the pictures. And there was <em>Random</em>. And I saw that it was good. By the time I hit Pause, it wasn’t.</p>
+    <div id="palms">
+      <figure>
+        <div class="movie">
       <video playsinline muted loop controls preload="none" width="1086" height="720"
         aria-label="A still photo of palms with changing effects"
         poster="assets/story/palms.jpg" src="assets/gleitzsch-demo.mp4"></video>
@@ -195,12 +203,46 @@
         <input aria-label="Playback position" type="range" min="0" max="1" step="any" value="0" disabled>
         <output>0:00</output>
       </div></div>
-      <figcaption>One still photograph. Press Play and see where you’d stop.</figcaption>
-    </figure>
-    <div class="closing">
-      <p>I like what’s happening to the sky. Shame about the palm trees. Oh, the palms are good again. Where did that sky go?</p>
-      <p><em>So here I am, taking photographs of a photograph.</em></p>
+        <figcaption>One still photograph. Press Play and see where you’d stop.</figcaption>
+      </figure>
+      <p>Take these palm trees. I like the original photo. I also like a few hundred other versions of it. Some of them have nothing in common except the palm trees, and sometimes even that’s debatable. Put on some music, go full screen and you can spend a surprisingly long time looking at one photograph. Sometimes I don’t even want to save anything. Give me a projector and a big enough wall and I think I could make one of those installations where you stop for a second to see what’s going on and twenty minutes later you’re still standing there.</p>
     </div>
+  </section>
+
+  <section id="finished" class="column">
+    <h2>“I’m just testing it.”</h2>
+    <p>This is new for me. I seem to have finished a project. I wanted a tool to make art with, got a little carried away making the tool, and somewhere along the way the tool itself became an art project. I still think “Hmm, what if I added this effect?” all the time. But I’ve run out of things I desperately need it to do.</p>
+    <p>Until now, if you’d asked me why I’d spent an hour looking at those palm trees, I could honestly have said, “I’m just testing it.” It feels weird to sit down and make art with it <em>on purpose</em>. I might even make something.</p>
+    <div class="preset-examples">
+      <figure><a class="plate" href="assets/story/soft-tape-melt.png" aria-haspopup="dialog"><img src="assets/story/soft-tape-melt.png" width="1280" height="720" loading="lazy" alt="Waves dissolve into vertical streaks of lilac and blue beneath a stormy sky"></a><figcaption>Soft Tape + Melt</figcaption></figure>
+      <figure><a class="plate" href="assets/story/broken-air.jpg" aria-haspopup="dialog"><img src="assets/story/broken-air.jpg" width="933" height="702" loading="lazy" alt="Columns ripple in magenta and green against a sky of blue and green static"></a><figcaption>Broken Air</figcaption></figure>
+    </div>
+    <p>I originally made Gleitzsch for myself. I like having the camera on my phone and being able to open a photo or a video in my browser wherever I am, without installing anything or creating an account. I’d keep the site running even if I were the only one using it. It costs me next to nothing anyway, so you can use it for free. (Yes, even if you sell what you make. If you’re doing an ad campaign for a big brand, you already know to read the <a href="terms#business-use">fine print</a>.)</p>
+    <p>So now when someone looks at one of my photos and asks, “How did you do that?” I can give them the answer I wanted to hear in 2016. “I wrote a little program. <a href="editor/" aria-label="Here, try it on one of yours. Open the web editor">Here, try it on one of yours.</a>” If even one or two of you look at something you’ve just made and go “Oh, that’s cool,” I’ll be happy.</p>
+  </section>
+
+  <section id="headset" class="column">
+    <h2>One more thing…</h2>
+    <p>Yes, I know [insert the name of the current state-of-the-art image generation model here] can probably do horrible things to a picture too. I’d like to see a few hundred variations before the song ends, though. And have some money left afterward. Also, good luck prompting it.</p>
+    <p>At the rate things are going, I wouldn’t be surprised if I found this paragraph very funny in a few years. By then you’ll probably be able to generate the whole of reality in real time, in whatever aesthetic you want. At least I’ll have generated a decent training set for glitch art and pixel art just by “testing” Gleitzsch, lol.</p>
+    <p>I already have a perfectly good reality here. What if I ran Gleitzsch on a headset with video passthrough? An Apple Vision Pro, for example. Ah, no. When I tried to enroll in the Apple Developer Program, Apple sent me this masterpiece of corporate slop.</p>
+    <figure class="letter" id="apple">
+      <img src="assets/story/reply.png" loading="lazy" width="693" height="409" alt="Email from Apple Developer Support with the case number covered.">
+      <figcaption class="transcript">
+        <blockquote>
+          <p>Hello Bogdan,</p>
+          <p>Thank you for contacting Apple Developer Support. Issues aside, I hope you’re having a great day so far!</p>
+          <p>Before we begin, please do accept my sincerest apologies for the delay in getting back to you. We appreciate your patience while we reviewed your request.</p>
+          <p>We can’t verify your identity with the Apple Developer app or provide further assistance with the Apple Account for Apple developer programs.</p>
+          <p>You can still take advantage of great content using your Apple Account in Xcode to develop and test apps on your own device. Learn about Xcode development.</p>
+          <p>If you have any additional questions in the meantime, please reference your case number [redacted] when contacting us.</p>
+          <p>I appreciate your co-operation in this process Bogdan, I wish you the best!</p>
+        </blockquote>
+      </figcaption>
+    </figure>
+    <p>(Of course I asked Apple for a copy of my data under the GDPR to find out what went wrong. Of course everything I actually wanted to know was [redacted]. Of course I filed a complaint with the data protection authority. And of course I’d recommend you do the same if you ever find yourself in this situation.)</p>
+    <p>Still, other companies make headsets too.</p>
+    <p class="last"><em>I’m definitely going to have to do this. Once I’ve bought myself a headset.</em></p>
   </section>
 </article>
 
