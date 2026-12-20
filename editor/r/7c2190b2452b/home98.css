@@ -1,0 +1,157 @@
+:root {
+ --face:#c0c0c0;--blue:#000080;--title:linear-gradient(90deg,#000080,#1084d0);
+ --raised:inset 1px 1px white,inset -1px -1px black,inset 2px 2px #dfdfdf,inset -2px -2px #808080;
+ --well:inset 1px 1px #808080,inset -1px -1px white,inset 2px 2px black,inset -2px -2px #dfdfdf;
+ --ridge:inset 1px 1px #808080,inset -1px -1px white;
+}
+*{box-sizing:border-box}
+[hidden],.skip:not(:focus){display:none!important}
+body{background:#008080;margin:0;padding:16px 3vw 60px max(108px,3vw);color:#000;font:14px/1.45 Tahoma,"MS Sans Serif",Geneva,Arial,sans-serif}
+a{color:#0000c0;text-decoration:underline}
+a:hover{color:#b00000}
+button,.button,.hero .text-link{background:var(--face);box-shadow:var(--raised);font:inherit;color:#000;cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:4px 10px;text-decoration:none}
+button:active,.button:active,.hero .text-link:active{box-shadow:var(--well)}
+button:focus-visible,.button:focus-visible,.hero .text-link:focus-visible{outline:1px dotted black;outline-offset:-5px}
+button:hover,.button:hover,.hero .text-link:hover{background:#cecece}
+.icon{display:inline-block;width:24px;height:24px;flex:none;shape-rendering:crispEdges;vertical-align:middle}
+#desktop{display:grid;position:fixed;top:21px;left:8px;gap:24px;width:90px}
+#desktop :is(a,button){padding:0 2px;box-shadow:none;background:none;line-height:1.3;font-size:13px;text-align:center;text-decoration:none;color:white;text-shadow:1px 1px black;display:grid;gap:5px;justify-items:center}
+#desktop :is(a,button):hover,#desktop :is(a,button):focus-visible{background:navy;outline:1px dotted white}
+#desktop .icon{width:44px;height:44px}
+.shell,.menu{margin:auto;max-width:1076px;padding:4px;background:var(--face);box-shadow:inset 1px 1px #dfdfdf,inset -1px -1px black,inset 2px 2px white,inset -2px -2px #808080,2px 2px #004d4d}
+.caption,.eyebrow:not(.hero .eyebrow),.number{background:var(--title);color:white;display:flex;align-items:center;gap:3px;padding:3px;font-weight:bold}
+.caption{height:28px}
+.caption button{width:23px;min-height:20px;height:20px;padding:0}
+.caption #close{margin-left:2px}
+.caption .icon{width:16px;height:16px}
+.wordmark{font:bold 14px Tahoma,Geneva,Arial,sans-serif;color:white!important;display:flex;align-items:center;gap:6px;margin-right:auto;text-decoration:none}
+.wordmark .icon{height:21px;width:21px}
+nav{display:flex;padding:2px 0;align-items:center}
+nav a{text-decoration:none;color:black;padding:3px 11px;font-size:14px}
+nav a::first-letter{text-decoration:underline}
+nav a:hover,nav a:focus-visible{color:white;background:navy}
+.hero{text-align:center;background:white;padding:13px 10px 16px;box-shadow:var(--well)}
+.hero .eyebrow{margin:0;color:navy;font:bold 14px/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:1.6px}
+h1{font:900 clamp(34px,4.2vw,56px)/1.07 "Arial Black",Arial,sans-serif;letter-spacing:-.055em;margin:4px auto;color:black;text-wrap:balance}
+h1 em{font-style:normal;text-shadow:-.045em 0 #00ffff,.045em 0 #ff0090}
+.intro{font:italic 21px/1.25 "Times New Roman",serif;margin:4px 0 12px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero .actions{justify-content:center}
+.hero .actions a{padding:7px 17px;font-size:15px;min-height:44px}
+.hero .button{outline:1px solid black;font-weight:bold}
+.hero .icon{width:30px;height:30px}
+.demo{background:var(--face);margin:4px 0 0;position:relative}
+.demo video{display:block;width:100%;height:clamp(280px,100svh - 412px,610px);object-fit:cover;object-position:50% 83%;background:black;border:2px inset white}
+.demo video:fullscreen{height:100%;object-fit:contain}
+.player,.taskbar{display:flex;align-items:center;gap:3px;min-height:37px;padding-block:3px}
+.player button{min-height:30px;padding:2px 8px}
+.player .icon{width:16px;height:16px}
+.player input{appearance:none;min-width:0;flex:1;background:transparent;cursor:pointer;height:24px;margin-inline:8px}
+.player input::-webkit-slider-runnable-track{background:#808080;height:5px;box-shadow:var(--well)}
+.player input::-webkit-slider-thumb{appearance:none;width:14px;height:22px;background:#c0c0c0;box-shadow:var(--raised);margin-top:-9px}
+.player output,.status,.taskbar time{display:block;box-shadow:var(--ridge);padding:4px 9px;font:13px/1.45 Tahoma,Geneva,Arial,sans-serif}
+.player output,.taskbar time{font-variant-numeric:tabular-nums}
+.status{padding:3px 7px}
+.status i{display:inline-block;background:lime;border:1px solid #006600;box-shadow:var(--ridge);width:10px;height:10px;margin-right:4px}
+.taskbar{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--face);border-top:1px solid white;box-shadow:0 -1px #dfdfdf;padding:3px;gap:8px}
+.taskbar button{font-weight:bold;min-height:31px;padding:3px 8px}
+.taskbar .icon{width:21px;height:21px}
+.taskbar [data-open]{min-width:min(195px,40vw);justify-content:flex-start;font-size:13px}
+body:not(.minimized) .taskbar [data-open],#start[aria-expanded=true]{box-shadow:var(--well);background-color:#ddd;background-image:repeating-conic-gradient(#fff 0 25%,#c0c0c0 25% 50%);background-size:2px 2px}
+.taskbar time{margin-left:auto}
+.menu{position:fixed;left:2px;bottom:38px;display:grid;z-index:6;padding-left:28px}
+.menu::before{content:"";position:absolute;inset:4px auto 4px 4px;background:linear-gradient(0deg,#1084d0,navy);width:24px}
+.menu a{color:black;text-decoration:none;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px}
+.menu a:hover{background:navy;color:white}
+body.maximized{padding:0 0 43px}
+.maximized .shell{max-width:none}
+.maximized:not(.minimized) #desktop,.minimized .shell,.closed .taskbar [data-open]{display:none}
+.story,.project-note,#availability,.site-footer{margin:12px 0 0;padding:4px 4px 12px;box-shadow:var(--raised);background:var(--face)}
+.story>.eyebrow,#availability>.eyebrow,.number,.alpha-download .eyebrow{font-size:14px;margin:0;padding:4px 7px}
+h2{font:bold 28px/1.15 Arial,sans-serif;letter-spacing:-.03em;margin:16px}
+h2 span{display:block;font:bold 18px/1.25 Arial,sans-serif;letter-spacing:0;margin-top:3px}
+h2 em{color:navy}
+.steps,.availability-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px}
+.steps article,.alpha-download{background:white;box-shadow:var(--well);padding:3px}
+h3{font-size:18px;line-height:1.2;margin:12px}
+p{margin:11px 12px}
+.camera-tip{margin:12px 14px 0}
+.project-note{display:grid;grid-template-columns:1fr 2.45fr;gap:14px;padding:12px}
+.project-note>div:last-child{padding:5px 13px 16px;box-shadow:var(--well);background:white}
+.project-note .text-link{margin-left:12px}
+.studies img{display:block;width:100%;height:auto;padding:3px;box-shadow:var(--well)}
+.studies img+img{margin-top:8px}
+.alpha-download .actions,.alpha-download>.text-link{display:flex;margin:9px}
+.alpha-download .button{font-weight:bold;font-size:13px}
+.alpha-download summary{cursor:pointer;list-style:none}
+.alpha-download summary::-webkit-details-marker{display:none}
+.alpha-download .eyebrow::after{content:"+";margin-left:auto;padding-inline:5px;box-shadow:var(--raised);background:var(--face);color:black}
+.alpha-download[open] .eyebrow::after{content:"−"}
+.alpha-download .download-meta,.alpha-download .download-note{font-size:13px}
+.site-footer{text-align:center;padding:11px;font-size:13px}
+.footer-links{display:flex;justify-content:center;gap:4px 19px;flex-wrap:wrap}
+.site-footer p{margin:4px}
+@media(min-width:1480px){body{padding-left:3vw}}
+@media(max-width:980px){
+ body{padding:4px 4px 50px}
+ body:not(.minimized) #desktop{display:none}
+ .project-note{grid-template-columns:1fr 2fr}
+}
+@media(max-width:840px){
+ .steps,.availability-platforms,.project-note{grid-template-columns:100%;gap:6px}
+ .studies{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .studies img,.studies img+img{margin:0;height:100%;object-fit:cover}
+ .alpha-download:not([open]) h3{display:none}
+ .hero .actions a{padding:5px 10px;font-size:14px}
+}
+@media(max-width:640px){
+ .hero{padding:14px 10px}
+ .hero .eyebrow{font-size:clamp(10px,2.52vw,14px);letter-spacing:0}
+ .hero h1{font-size:clamp(25px,7vw,40px);margin:8px 0}
+ .hero h1 span{display:block}
+ .intro{font-size:18px}
+ .hero .actions{display:grid;grid-template-columns:1fr 1.38fr;gap:5px}
+ .hero .actions a{padding:4px;font-size:clamp(12px,3.35vw,15px);gap:4px;line-height:1.2}
+ .hero .actions .button{grid-column:span 2;font-size:15px}
+ .hero .text-link .icon{width:22px;height:22px}
+ nav{justify-content:space-between}
+ nav a{padding:7px 4px;font-size:clamp(12px,3.4vw,14px)}
+ .demo video{height:auto;aspect-ratio:1086/720}
+ .status{font-size:12px;line-height:1.3;padding:6px}
+ .steps,.availability-platforms{margin:4px}
+ h2{font-size:23px;margin:13px 8px}
+ .project-note{padding:6px}
+ .project-note>div:last-child{padding:4px 4px 13px}
+ .player button,.caption button{min-height:29px;width:32px}
+ .caption{height:36px}
+ .taskbar{gap:4px}
+ .taskbar button{min-height:34px}
+}
+@media(min-width:641px){
+ .hero h1{font-size:clamp(30px,4.1vw,50px);letter-spacing:-.043em}
+ .demo video{height:clamp(280px,100svh - 386px,640px)}
+}
+@media(min-width:641px) and (max-width:680px){
+ .hero h1 span{display:block}
+}
+@media(max-width:355px){
+ .hero .actions a{min-height:37px}
+ .hero .actions .button{min-height:37px}
+ .hero{padding-block:8px}
+ .hero h1{font-size:24px;margin-block:5px}
+ .hero .intro{margin-bottom:6px}
+ .status{font-size:11px}
+}
+@media(max-height:520px){
+ #desktop{gap:9px;top:6px;max-height:calc(100vh - 55px);overflow-y:auto}
+ #desktop .icon{width:26px;height:26px}
+ .demo video{height:clamp(200px,52vh,280px)}
+}
+body.minimized #desktop{display:grid}
+.skip:not(:focus){display:block!important;position:fixed;left:-6000px}
+.skip:focus{display:block;background:white;padding:6px}
+html{scroll-padding-bottom:50px}
+
+/* The existing GitHub Pages migration notice stays in the document flow. */
+.site-move{background:#ffffe1;color:black;border:1px solid black;padding:4px 8px;text-align:center;margin:0 auto 6px;max-width:1076px;font-size:13px}
+@media print{.site-move{display:none}}
