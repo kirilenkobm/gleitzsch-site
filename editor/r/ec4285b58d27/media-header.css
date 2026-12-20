@@ -1,0 +1,6 @@
+/* The unified editor can switch media without returning to the start screen. */
+.viewer-heading :is(.open-photo, .open-video) {
+  padding-right: 12px;
+  margin-right: 4px;
+  background: linear-gradient(var(--line), var(--line)) right center / 1px 16px no-repeat;
+}
