@@ -1,0 +1,67 @@
+/* Compact caption buttons for both editor panes. */
+.topbar .header-actions a.close-editor {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  width: 25px;
+  min-height: 22px;
+  margin-left: 3px;
+  cursor: pointer;
+}
+.topbar .close-editor svg, #rotate svg { shape-rendering: crispEdges; flex-shrink: 0; }
+.topbar .close-editor:active svg { transform: translate(1px,1px); }
+.topbar .wordmark { cursor: default; }
+.library-bottom #test-card { margin-top: 0; }
+.transport { container: controls / inline-size; }
+.geometry-actions { gap: 4px; }
+.transport #axis, .transport #rotate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.transport #axis[data-direction] { font-size: 0; }
+#axis[data-direction]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: linear-gradient(var(--lines, to bottom), transparent 1px,
+    currentColor 1px 3px, transparent 3px 6px,
+    currentColor 6px 8px, transparent 8px 11px,
+    currentColor 11px 13px, transparent 13px);
+}
+#axis[data-direction="Vertical"] { --lines: to right; }
+#axis[data-direction]::after {
+  content: attr(data-caption);
+  font: 12px var(--ui);
+}
+.transport #rotate { min-width: 32px; }
+.transport #axis:active:not(:disabled)::before { color: #000080; }
+.transport #rotate span { font-size: 12px; }
+@container controls (max-width: 630px) {
+  .transport :is(#rotate, #axis, .save-button, .view-actions button) { padding-inline: 7px; }
+  .transport #rotate span { display: none; }
+  .transport .speed-control { min-width: 70px; }
+}
+@container controls (max-width: 540px) {
+  .transport .geometry-actions { gap: 4px; }
+  .transport .view-actions, .transport .geometry-actions { min-width: 0; }
+  .transport #axis { flex: 1 1 auto; }
+  .transport .save-button { gap: 4px; }
+  .transport .save-button::before { display: none; }
+}
+@container controls (max-width: 308px) {
+  .transport #axis, .transport .save-button { gap: 4px; padding-inline: 5px; }
+  .transport .geometry-actions #rotate { padding: 4px; min-width: 32px; }
+}
+@container controls (max-width: 290px) {
+  .transport #axis[data-direction]::after { content: "Direction"; }
+}
+@media (max-width: 840px), (max-width: 1000px) and (max-height: 540px) {
+  .topbar .header-actions .close-editor { width: 33px; min-height: 30px; }
+  .topbar .header-actions a.quiet { cursor: pointer; }
+}
