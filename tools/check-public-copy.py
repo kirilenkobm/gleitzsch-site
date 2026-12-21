@@ -141,6 +141,104 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def script_catalog(script):
+    """Read the generated JSON declaration without executing either package."""
+    declarations = re.findall(rb"^const looks = (.+);\r?$", script, re.MULTILINE)
+    if len(declarations) != 1:
+        raise ValueError("Expected one generated photo catalog")
+    return json.loads(declarations[0])
+
+
+def same_catalog(left, right):
+    # Python otherwise treats JSON booleans as equal to numeric 0 and 1.
+    return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
+
+
+def check_mobile_catalog(read_bytes, release, apk, still):
+    """Compare APK assets with the active Web runtime and Photoshop's photo subset."""
+    assets = f'editor/r/{release["buildId"]}/runtime/assets'
+    with zipfile.ZipFile(io.BytesIO(apk)) as package:
+        controls = package.read("assets/controls.json")
+        presets = package.read("assets/Presets.json")
+    if controls != read_bytes(f"{assets}/controls.json") or presets != read_bytes(f"{assets}/presets.json"):
+        raise SystemExit("Android and Web controls or presets differ")
+    rows = {r["key"]: r for r in still["rows"]}
+    shared = {r["key"]: r for r in json.loads(controls)["controls"]}
+    # Persistence and stability need a timeline. Original blend is internal.
+    visible = shared.keys() - {"persistence", "codecStability", "originalBlend"}
+    if rows.keys() != visible | {"pixelSize", "pixelPalette", "meltLineHeight"}:
+        raise SystemExit("Photoshop and mobile still controls differ")
+    for key in visible:
+        if any(shared[key][k] != rows[key][k] for k in ("min", "max", "default", "step", "requires", "namespace")):
+            raise SystemExit(f"Photoshop and mobile settings differ for {key}")
+    factory = json.loads(presets)["presets"]
+    if [(p["id"], p["name"]) for p in still["presets"]] != [
+        (p["id"], p["name"]) for p in factory
+    ] + [("pixelate", "Pixelate")]:
+        raise SystemExit("Photoshop and mobile factory presets differ")
+    for source, photo in zip(factory, still["presets"]):
+        settings = {**source["settings"], **source["signal"]}
+        if any(photo["settings"][key] != value for key, value in settings.items()):
+            raise SystemExit(f'Photoshop and mobile recipes differ for {source["id"]}')
+
+
+def check_photo_releases(read_bytes, release, apk):
+    """Compare the catalogs inside the four distributed artifacts."""
+    version = release["version"]
+    name = "gleitzsch-photo"
+    root = f"plugins/{name}"
+    try:
+        marketplace = json.loads(read_bytes(".agents/plugins/marketplace.json"))
+        sources = [p["source"] for p in marketplace["plugins"] if p["name"] == name]
+        if marketplace["name"] != "gleitzsch" or sources != [{"source": "local", "path": f"./{root}"}]:
+            raise SystemExit("Incorrect Gleitzsch Photo marketplace registration")
+
+        manifest = json.loads(read_bytes(f"{root}/plugin.json"))
+        catalog = json.loads(read_bytes(f"{root}/catalog.json"))
+        if (
+            manifest["name"] != name
+            or not re.fullmatch(r"4\.[0-9]+\.[0-9]+", manifest["version"])
+            or manifest["version"] != catalog["version"]
+        ):
+            raise SystemExit("Gleitzsch Photo manifest and catalog do not match")
+        if tuple(map(int, catalog["version"].split("."))) < tuple(map(int, version.split("."))):
+            raise SystemExit("Rebuild Gleitzsch Photo with the current release")
+        if not read_bytes(f"{root}/ui/still.js").strip():
+            raise SystemExit("Empty Gleitzsch Photo renderer")
+        if not same_catalog(script_catalog(read_bytes(f"{root}/ui/catalog.js")), catalog):
+            raise SystemExit("Gleitzsch Photo UI and MCP catalogs differ")
+
+        path = f"assets/photoshop/Gleitzsch-UXP-{version}.ccx"
+        with zipfile.ZipFile(io.BytesIO(read_bytes(path))) as package:
+            expected = script_catalog(package.read("main.js"))
+        if expected["version"] != version:
+            raise SystemExit("Photoshop catalog version differs from the release")
+        check_mobile_catalog(read_bytes, release, apk, expected)
+
+        # A site-only release can advance the plugin independently. The MCP adds
+        # hints and one RAW control that leaves every factory preset unchanged.
+        expected["version"] = catalog["version"]
+        for row in catalog["rows"]:
+            if not isinstance(row, dict) or not isinstance(row.pop("hint", ""), str):
+                raise ValueError("Invalid MCP control or hint")
+        expected["rows"].append({
+            "key": "blockFraction", "title": catalog["rows"][-1]["title"],
+            "min": 0, "max": 1, "step": 0.01, "default": 1, "requires": [["rawColorBlocks"]],
+        })
+        for group in expected["groups"]:
+            if "rawColorBlocks" in group["keys"]:
+                group["keys"].append("blockFraction")
+        expected["neutral"]["blockFraction"] = 1
+        for preset in expected["presets"]:
+            preset["settings"]["blockFraction"] = 1
+        if not same_catalog(catalog, expected):
+            raise SystemExit("Gleitzsch Photo catalog differs from the Photoshop download")
+    except (
+        OSError, KeyError, IndexError, TypeError, ValueError, zipfile.BadZipFile, subprocess.CalledProcessError
+    ) as error:
+        raise SystemExit(f"Cannot verify Gleitzsch Photo: {error}") from error
+
+
 def check_release_versions(read_bytes):
     """Match the current downloads and their labels to the packaged Web release."""
     release = json.loads(read_bytes("editor/release.json"))
@@ -170,9 +268,12 @@ def check_release_versions(read_bytes):
             if text.count(field) != 1:
                 raise SystemExit(f"Missing or inconsistent release field: {field}")
 
-    digest = hashlib.sha256(read_bytes("downloads/" + apk)).hexdigest()
+    binary = read_bytes("downloads/" + apk)
+    digest = hashlib.sha256(binary).hexdigest()
     if read_bytes(f"downloads/{apk}.sha256") != f"{digest}  {apk}\n".encode():
         raise SystemExit("Android installer checksum mismatch")
+    if "Install in ChatGPT" in home:  # Older revisions predate the plugin.
+        check_photo_releases(read_bytes, release, binary)
 
 
 def verify(revision=None):

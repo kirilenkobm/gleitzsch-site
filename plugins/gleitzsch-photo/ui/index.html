@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gleitzsch · Фото</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/catalog.js"></script>
+  <script defer src="/link.js"></script>
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="identity">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M5 2h24v6H5zM2 10h10v5H2zm4 7h9v5H6zm11-2h14v6H17zm6 8h6v6H5v-5h18z"/>
+        </svg>
+        <h1>Gleitzsch</h1>
+        <span id="version"></span>
+      </div>
+      <span role="status" id="connection">Подключение…</span>
+      <button id="open" class="secondary" type="button">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 12v4h14v-4M9 2v10M4 7l5-5 5 5"/>
+        </svg>
+        Открыть фото
+      </button>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+  </header>
+  <main>
+    <p id="offline" role="alert" hidden>Нет связи с плагином. Для новых команд попросите ChatGPT снова открыть Gleitzsch. Сохраните нужный результат до закрытия вкладки.</p>
+    <section class="viewer" aria-label="Предпросмотр фотографии">
+      <div class="line">
+        <h2 id="caption">Предпросмотр</h2>
+        <button id="original" aria-pressed="false" type="button" disabled>
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M7 3H2v12h5m4-12h5v12h-5M9 0v18"/>
+          </svg>
+          Оригинал
+        </button>
+      </div>
+      <div id="stage">
+        <canvas id="preview" width="1" height="1" role="img" aria-label="Предпросмотр"></canvas>
+        <p id="progress" role="status">Открываем редактор…</p>
+        <div id="drop" hidden>Открыть фото здесь</div>
+      </div>
+      <div class="line meta">
+        <span id="size"></span>
+        <span id="draft"></span>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <aside aria-label="Обработка">
+      <div class="line">
+        <h2>Варианты</h2>
+        <span id="count"></span>
+      </div>
+      <div id="variants" role="group" aria-label="Выберите вариант"></div>
+      <template id="variant">
+        <button type="button" class="variant">
+          <canvas width="1" height="1" aria-hidden="true"></canvas>
+          <span class="number"></span>
+          <span class="description"><strong></strong><small></small></span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+      </template>
+      <section id="export" aria-label="Экспорт">
+        <button id="save" type="button" disabled>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 12v4h14v-4M9 1v11M4 7l5 5 5-5"/>
+          </svg>
+          <span>Сохранить PNG</span>
+        </button>
+        <p id="resolution" aria-live="polite"></p>
+        <button id="save-preview" class="secondary" type="button" hidden>Сохранить превью PNG</button>
+      </section>
+      <details id="parameters" hidden>
+        <summary>Параметры варианта</summary>
+        <dl id="values"></dl>
+      </details>
+      <section class="hint">
+        <h3>Попробуйте в ChatGPT</h3>
+        <p id="prompt">«Покажи три варианта с эффектом старой кассеты»</p>
+      </section>
+    </aside>
+    <footer>
+      <span>Фото остаётся в этой вкладке. ChatGPT получает настройки, выбор варианта и состояние сеанса.</span>
+      <span>JPEG, PNG, WebP · до 24 Мп</span>
+    </footer>
+  </main>
+</body>
+</html>

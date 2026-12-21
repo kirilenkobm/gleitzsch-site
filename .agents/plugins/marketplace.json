@@ -1,0 +1,20 @@
+{
+  "name": "gleitzsch",
+  "interface": {
+    "displayName": "Gleitzsch"
+  },
+  "plugins": [
+    {
+      "name": "gleitzsch-photo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gleitzsch-photo"
+      },
+      "category": "Creativity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

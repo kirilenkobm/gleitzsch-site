@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gleitzsch-photo",
+  "description": "Edit a photo in a local browser tab on macOS. ChatGPT receives edit settings, selection and session status. Photos chosen in the editor stay on this Mac.",
+  "author": {
+    "name": "Gleitzsch"
+  },
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Gleitzsch Photo",
+        "shortDescription": "Настраивайте эффекты для фото",
+        "longDescription": "Для ChatGPT Desktop на Mac. Выберите фото в локальном редакторе и попросите ChatGPT сравнить три варианта или изменить один эффект. В чат передаются параметры, выбор варианта и состояние сеанса. Фото остаётся на Mac.",
+        "category": "Creativity",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Открой Gleitzsch и покажи три варианта Neon Hold с разным количеством блоков.",
+          "Открой Gleitzsch и попробуй три разных эффекта старой кассеты."
+        ]
+      }
+    }
+  },
+  "version": "4.11.12"
+}
