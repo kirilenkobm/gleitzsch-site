@@ -119,6 +119,12 @@ def normalized(name, content, read_bytes=local_bytes):
         return content.strip() + "\n"
     if name == "index.html":
         content = re.sub(r"Web 4\.\d+\.\d+\.", "Web <version>.", content)
+    if name == "support.html":
+        content = re.sub(
+            r">Download Gleitzsch 4\.\d+\.\d+ \(\d+\)</a>",
+            ">Download Gleitzsch {version} ({build})</a>",
+            content,
+        )
     if name in {"index.html", "support.html"}:
         content = re.sub(
             r"Version 4\.\d+\.\d+ \(\d+\)(?: · \d+(?:\.\d+)? MB)? · Android",
@@ -252,6 +258,7 @@ def check_release_versions(read_bytes):
         raise SystemExit("Expected one clean Web release")
 
     home = read_bytes("index.html").decode("utf-8")
+    support = read_bytes("support.html").decode("utf-8")
     readme = read_bytes("README.md").decode("utf-8")
     codes = re.findall(r"Version " + re.escape(version) + r" \(([0-9]+)\) · Android", home)
     if len(codes) != 1:
@@ -259,9 +266,10 @@ def check_release_versions(read_bytes):
 
     # The protected wording check also validates the CCX manifest and its links.
     apk = f"Gleitzsch-{version}-alpha-arm64.apk"
+    apk_links = (f'href="downloads/{apk}"', f'href="downloads/{apk}.sha256"')
     for text, fields in (
-        (home, (f"Web {version}.", f"Version {version} · Photoshop",
-                f'href="downloads/{apk}"', f'href="downloads/{apk}.sha256"')),
+        (home, (f"Web {version}.", f"Version {version} · Photoshop", *apk_links)),
+        (support, (f">Download Gleitzsch {version} ({codes[0]})</a>", *apk_links)),
         (readme, (f"(version {version})", f"**alpha {version} ({codes[0]})**")),
     ):
         for field in fields:
