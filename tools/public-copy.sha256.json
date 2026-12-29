@@ -2,13 +2,13 @@
   "schema": 1,
   "files": {
     "404.html": "628d4e9673e7d7cfac9dffdadeadf1d882dfbb2f29d56ea17d538e3085f62a11",
-    "gallery.html": "1c9eaf043f1b47d29384266b91c488c67693f61ce70ffaca070525e9286152e5",
-    "help.html": "f08016e7a0eeee330f3e77b9a984e8f5f609795be805b77628c8032e6b8cd281",
-    "index.html": "1737e6d5033386856f57ff8736e7fd780c1072681210e8efb13d48a0a8844b29",
-    "privacy.html": "f77107e41f1feddbac86e7d08e5fdbcd00ebc61e1e1ce8e23bebb12d793ddd29",
-    "story.html": "5e2f2aa42b365d885f1d19a9f6ab6431330e9d03c845904d040c23319f03f1cb",
-    "support.html": "5732929579fcc61c9f7141eff85dc70aa1321f58bd2d73071cf79c5aff1d78f8",
-    "terms.html": "7ccd29be2cadac73dbe4fa7cf62159a65af3120e9c633b643f6ada832c48b67c",
+    "gallery.html": "283f02e8ded3204cdfa43ccab525e3cd27f5c4106f6abc34e10e904cc1f0b9e4",
+    "help.html": "7994f94325f34c78e9208860db342255fcf42e2867f3f2e2483c718ba2d194ad",
+    "index.html": "e4724f59a784c88efdfe4ebcafd8f5d36bcaa57c7be6be930b10c59be5f81fff",
+    "privacy.html": "477e458523d89bdaa2120cac91b86370e40b9ee9964e58b85f72e22c9598417a",
+    "story.html": "c744d15bf9519643f5857467243c03408141e76ab33eba241b7bcc5c1ae9d41c",
+    "support.html": "a0215fe9e0d791569c06c1fd2f077315a7b050c0b26079b7eb81332ac2bf026a",
+    "terms.html": "549d9d708f65712290cdcb9c82e16be1d4562936abf262156eb687f2dfb68752",
     "README.md": "d0cb255dc40fab7f3b4c132f876ea12e72433ac5a6d97607e7583b71a27fccdf"
   }
 }
